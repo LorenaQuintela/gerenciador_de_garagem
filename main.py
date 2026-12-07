@@ -20,16 +20,16 @@ def ler_carros_arquivo():
     lista_convertida = []
     return lista_convertida
   
-def salvar_carro():
+def salvar_carro(lista_carros):
   with open("carros.json", "w") as arquivo_json:
-    json.dump(carros, arquivo_json, indent=2)
+    json.dump(lista_carros, arquivo_json, indent=2)
 
-carros = ler_carros_arquivo() #Retorna lista convertida para dentro dessa lista que antes começava vazia
+ 
 
-def encontrar_carro(placa):
+def encontrar_carro(placa, lista_carros):
   carro_encontrado = None
 
-  for carro in carros:
+  for carro in lista_carros:
     if carro["placa"].lower() == placa.lower():
       carro_encontrado = carro
       break
@@ -41,8 +41,9 @@ def cadastrar_carro():
   if len(placa) == 0:
     print("\nO campo placa não pode ser vazio.")
     return
-  
-  carro_existente = encontrar_carro(placa)
+
+  lista_carros = ler_carros_arquivo()
+  carro_existente = encontrar_carro(placa, lista_carros)
   if carro_existente != None:
     print("\nJá existe um carro cadastrado com essa placa.")
     return
@@ -70,35 +71,39 @@ def cadastrar_carro():
     "ano": ano
   }
 
-  carros.append(carro)
-  salvar_carro()
+  lista_carros.append(carro)
+  salvar_carro(lista_carros)
   print("\nCarro cadastrado com sucesso!")
 
 def exibir_carros_lista():
-  if len(carros) == 0:
+  lista_carros = ler_carros_arquivo()
+
+  if len(lista_carros) == 0:
     print("\nNenhum carro cadastrado.")
     return
   
   print("\n---------------------- LISTA DE CARROS ------------------------")
   
-  for carro in carros:
+  for carro in lista_carros:
     print(f"Placa: {carro["placa"]} | Modelo: {carro["modelo"]} | Cor: {carro["cor"]} | Ano: {carro["ano"]}")
 
   print(63*"-")
 def exibir_carros_tabelas():
-  if len(carros) ==0:
+  lista_carros = ler_carros_arquivo()
+
+  if len(lista_carros) ==0:
     print("\nNenhum carro cadastrado.")
     return
 
   print("------------ Tabela de Carros ------------")
 
-  tabela = tabulate(carros, headers="keys", tablefmt="fancy_grid")
+  tabela = tabulate(lista_carros, headers="keys", tablefmt="fancy_grid")
   print(tabela)
 
 def editar_carro():
   placa = input("Digite a placa do carro que deseja atualizar: ").strip()
-
-  carro_existente = encontrar_carro(placa)
+  lista_carros = ler_carros_arquivo()
+  carro_existente = encontrar_carro(placa, lista_carros)
 
   if carro_existente == None:
     print("\nNão foi encontrado o carro com essa placa!")
@@ -115,7 +120,7 @@ def editar_carro():
 
   nova_placa = input(f"Nova placa (atual:{carro_existente["placa"]}): ").strip()
   if len(nova_placa) > 0 and (nova_placa.lower() != carro_existente["placa"].lower()):
-    if encontrar_carro(nova_placa) != None:
+    if encontrar_carro(nova_placa, lista_carros) != None:
       print("Já existe um outro com essa placa.")
       return
     
@@ -142,22 +147,22 @@ def editar_carro():
   carro_existente["modelo"] = dicionario_atualizacao["modelo"]
   carro_existente["ano"] = dicionario_atualizacao["ano"]
 
-  salvar_carro()
+  salvar_carro(lista_carros)
 
   print("\nCarro editado com êxito.")
 
 #Precisa referenciar uma informação única no caso (Placa)
 def deletar_carro():
   placa = input("Digite a placa do carro a ser deletado: ").strip()
-
-  carro_retornado = encontrar_carro(placa)
+  lista_carros = ler_carros_arquivo()
+  carro_retornado = encontrar_carro(placa, lista_carros)
 
   if carro_retornado == None:
     print("\nNão foi encontrado o carro com essa placa!")
     return
   
-  carros.remove(carro_retornado)
-  salvar_carro()
+  lista_carros.remove(carro_retornado)
+  salvar_carro(lista_carros)
 
   print("\nCarro removido com sucesso!")
     
