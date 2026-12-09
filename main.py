@@ -125,16 +125,10 @@ def editar_carro():
   print("\nCarro editado com êxito.")
 
 #Precisa referenciar uma informação única no caso (Placa)
-def deletar_carro():
-  placa = input("Digite a placa do carro a ser deletado: ").strip()
+def deletar_carro(carro_apagado):
   lista_carros = ler_carros_arquivo()
-  carro_retornado = encontrar_carro(placa, lista_carros)
 
-  if carro_retornado == None:
-    print("\nNão foi encontrado o carro com essa placa!")
-    return
-  
-  lista_carros.remove(carro_retornado)
+  lista_carros.remove(carro_apagado)
   salvar_carro(lista_carros)
 
   print("\nCarro removido com sucesso!")
@@ -189,7 +183,14 @@ while True:
   elif opcao == "4":
     editar_carro()
   elif opcao == "5":
-    deletar_carro()
+    placa = input("Digite a placa do carro a ser deletado: ").strip()
+    lista_carros = ler_carros_arquivo()
+    carro_retornado = encontrar_carro(placa, lista_carros)
+    
+    if carro_retornado == None:
+      print("\nNão foi encontrado o carro com essa placa!")
+      continue
+    deletar_carro(carro_retornado)
   elif opcao == "6":
     print("\nEncerrando o Gerenciador de Garagem! Até mais.")
     break
