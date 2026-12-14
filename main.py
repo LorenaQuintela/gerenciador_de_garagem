@@ -1,30 +1,6 @@
 # Crud de carros -> Gerenciador de Garagem que permita cadastrar, listar, editar, deletar e sair.
-import json
 from tabulate import tabulate
-
-def ler_carros_arquivo():
-  try:
-    with open("carros.json", "r") as arquivo_json:
-        lista_convertida = json.load(arquivo_json)
-        return lista_convertida
-  except FileNotFoundError:
-    print("Primeira execução. Arquivo vazio.")
-
-    # Na primeira execução se o programa não achar o arquivo, ele cria uma lista vazia e retorna ela. 
-    lista_convertida = []
-    return lista_convertida
-  
-  except json.decoder.JSONDecodeError:
-    print("Conteúdo do arquivo não pode ser convertido.")
-
-    lista_convertida = []
-    return lista_convertida
-  
-def salvar_carro(lista_carros):
-  with open("carros.json", "w") as arquivo_json:
-    json.dump(lista_carros, arquivo_json, indent=2)
-
- 
+from dao.carros_dao import ler_carros_arquivo, salvar_carro
 
 def encontrar_carro(placa, lista_carros):
   carro_encontrado = None
