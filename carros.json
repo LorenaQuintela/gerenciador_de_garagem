@@ -6,9 +6,15 @@
     "ano": 2009
   },
   {
-    "placa": "fpf-2000",
+    "placa": "lol 2005",
     "cor": "branco",
     "modelo": "prisma",
     "ano": 2011
+  },
+  {
+    "placa": "bvd 2001",
+    "cor": "amarelo",
+    "modelo": "crossfox",
+    "ano": 2008
   }
 ]
