@@ -1,5 +1,4 @@
 # Módulo com as funções relacionadas ao arquivo JSON.
-
 import json 
 
 def ler_carros_arquivo():
