@@ -1,6 +1,6 @@
+# Módulo com as funções de serviço, como: ler carros no arquivo, salvar e encontrar.
 from dao.carros_dao import ler_carros_arquivo, salvar_carro
 from utils.carros_utils import encontrar_carro
-
 
 def cadastrar_carro(placa, cor, modelo, ano):
   carro = {
