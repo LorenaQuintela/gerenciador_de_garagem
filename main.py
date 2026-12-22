@@ -1,5 +1,4 @@
 # Crud de carros -> Gerenciador de Garagem que permita cadastrar, listar, editar, deletar e sair.
-
 from interfaces.cli import exibir_carros_lista, exibir_carros_tabelas, exibir_menu, entrada_cadastrar_carro, entrada_editar_carro, entrada_deletar_carro
 
 while True:
