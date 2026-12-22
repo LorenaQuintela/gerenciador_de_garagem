@@ -1,4 +1,4 @@
-#Funções utilitarias
+#Funções utilitarias para auxiliar.
 
 def encontrar_carro(placa, lista_carros):
   carro_encontrado = None
