@@ -1,0 +1,47 @@
+## Gerenciador de Garagem 
+
+Projeto desenvolvido durante mentoria de Backend com Python.
+
+A aplicação permite gerenciar veículos por meio de operações de cadastro, consulta, edição e exclusão (CRUD), utilizando arquivo JSON para armazenamento dos dados.
+
+# Tecnologias
+
+- Python
+- JSON
+
+# Estrutura do Projeto
+
+gerenciador-de-garagem/
+│
+├── .venv
+├── dao
+│   └── carros_dao.py
+├── interfaces/
+│   └── cli.py
+├── services/
+│   └── carros_service.py
+├── utils/
+│   └── carros_utils.py
+└──.gitignore
+└── carros.json
+└── main.py
+└── README.md
+└── requirements.txt
+
+# Modularização
+
+O projeto passou por um processo de refatoração, saindo de uma estrutura concetrada de um único arquivo para uma organização modular, separando por responsabilidades. 
+
+- DAO: Leitura e gravação dos no dados no JSON.
+- Utils: Função auxiliar.
+- Interfaces: Interação com o usuário via terminal.
+- Services: Operações e regras de serviço da aplicação.
+- Main: Ponto de entrada do programa.
+
+# Testes
+
+Foram realizados testes manuais das funcionaldiades de cadastro, consulta, edição e exclusão de veículos usando a placa como parâmetro.
+
+# Como executar 
+
+python main.py
